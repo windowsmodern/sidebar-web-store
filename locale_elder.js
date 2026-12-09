@@ -89,7 +89,12 @@
             root: "Loading failed, please try again later.",
             "en-US": "Loading failed, please try again later.",
             "zh-CN": "加载数据失败，请稍候重试。"
-        }
+        },
+        STORE_TOPAPPS: { root: "Top apps", "en-US": "Top apps", "zh-CN": "热门应用" },
+        STORE_DETAILS: { root: "Details", "en-US": "Details", "zh-CN": "详细信息" },
+        STORE_MOREDETAILS: { root: "More details", "en-US": "More details", "zh-CN": "更多详情" },
+        STORE_LIBRARY: { root: "Library", "en-US": "Library", "zh-CN": "资源库" },
+        STORE_SIDEBARGADGET: { root: "Sidebar Gadget", "en-US": "Sidebar Gadget", "zh-CN": "侧边栏小工具" }
     };
 
     function getBrowserLocale() {

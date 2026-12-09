@@ -1,0 +1,357 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <title data-locale-res="STORE_NAME">Sidebar Gadget Web Store</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <base href="/sidebar-web-store/">
+    <meta http-equiv="X-UA-Compatible" content="IE=7">
+    <script src="compat.js"></script>
+    <script src="storeapi.js"></script>
+    <script src="locale.js"></script>
+    <style type="text/css">
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: #eef1f4;
+            color: #1a1a1a;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            font-size: 13px;
+        }
+        a { color: #1a5f9e; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* 顶部标题栏：IE7 用 filter 渐变，不用 rgba/圆角 */
+        #header {
+            background: #2a5a8a;
+            filter: progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='#ff3a6f9e', EndColorStr='#ff1e3f63');
+            border-bottom: 3px solid #16324f;
+            height: 58px;
+            overflow: hidden;
+        }
+        .wrap {
+            width: 96%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #header .wrap { height: 58px; }
+        h1.title {
+            float: left;
+            margin: 0;
+            line-height: 58px;
+            font-size: 24px;
+            font-weight: normal;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+        .nav { float: right; line-height: 58px; }
+        .nav a {
+            display: inline-block;
+            *display: inline;
+            zoom: 1;
+            color: #e8f0f8;
+            font-size: 12px;
+            padding: 4px 12px;
+            border: 1px solid #6f94b8;
+            background: #3a6f9e;
+        }
+        .nav a:hover { background: #4a82b5; color: #ffffff; text-decoration: none; }
+
+        /* 主区域：左列表 + 右详情，float 固定宽度 */
+        #content { padding: 18px 0 40px; overflow: hidden; zoom: 1; }
+        .main { float: left; width: 66%; }
+        .main-inner { padding-right: 18px; }
+        .side { float: right; width: 32%; }
+        .side-inner {
+            background: #ffffff;
+            border: 1px solid #c4cdd6;
+            padding: 12px;
+            min-height: 320px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1e3f63;
+            margin: 0 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #c4cdd6;
+        }
+
+        /* 磁贴 */
+        .grid { overflow: hidden; zoom: 1; }
+        .tile {
+            float: left;
+            width: 150px;
+            margin: 0 12px 18px 0;
+            cursor: pointer;
+        }
+        .tile-art {
+            width: 150px;
+            height: 150px;
+            background: #2a5a8a;
+            text-align: center;
+            overflow: hidden;
+        }
+        .tile-logo {
+            display: block;
+            width: 64px;
+            height: 64px;
+            margin: 43px auto 0 auto;
+            border: 0;
+        }
+        .tile:hover .tile-art { filter: alpha(opacity=85); opacity: 0.85; }
+        .tile-name {
+            margin-top: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a1a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .tile-pub {
+            font-size: 11px;
+            color: #5a6672;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .tile-ver { font-size: 11px; color: #1a5f9e; margin-top: 2px; }
+
+        /* 右侧详情 */
+        .panel-head { overflow: hidden; zoom: 1; border-bottom: 1px solid #c4cdd6; padding-bottom: 6px; margin-bottom: 10px; }
+        .panel-title { float: left; font-size: 15px; font-weight: bold; color: #1e3f63; }
+        .panel-close {
+            float: right;
+            border: 1px solid #c4cdd6;
+            background: #f0f3f6;
+            width: 20px;
+            height: 20px;
+            line-height: 18px;
+            padding: 0;
+            font-size: 12px;
+            cursor: pointer;
+            color: #333333;
+        }
+        .panel-empty { color: #5a6672; font-size: 12px; padding: 20px 0; }
+        .detail-art {
+            width: 96px;
+            height: 96px;
+            background: #2a5a8a;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .detail-logo { width: 64px; height: 64px; margin-top: 16px; border: 0; }
+        .detail-name { font-size: 18px; font-weight: bold; color: #1e3f63; margin-bottom: 3px; }
+        .detail-pub { font-size: 12px; color: #5a6672; margin-bottom: 8px; }
+        .detail-desc { font-size: 12px; line-height: 1.5; color: #2a2a2a; margin-bottom: 10px; }
+        .detail-hash { font-size: 10px; color: #6b7783; word-break: break-all; margin-bottom: 10px; }
+        .install-btn {
+            background: #2a5a8a;
+            filter: progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='#ff4a82b5', EndColorStr='#ff2a5a8a');
+            color: #ffffff;
+            border: 1px solid #16324f;
+            padding: 8px 20px;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .install-btn:hover { filter: progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='#ff5a92c5', EndColorStr='#ff3a6f9e'); }
+        .install-btn.disabled { background: #b8c0c8; filter: none; border-color: #9aa4ae; cursor: default; }
+        .more-link { display: block; margin-top: 9px; font-size: 12px; }
+
+        .empty-state {
+            border: 1px solid #c4cdd6;
+            background: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+            color: #5a6672;
+        }
+        .clear { clear: both; height: 0; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+<div id="header">
+    <div class="wrap">
+        <h1 class="title" data-locale-res="STORE_NAME">Sidebar Gadget Web Store</h1>
+        <div class="nav">
+            <a href="index_ie7.html" data-locale-res="STORE_HOMEPAGE">Home Page</a>
+        </div>
+    </div>
+</div>
+
+<div class="wrap">
+    <div id="content">
+        <div class="main">
+            <div class="main-inner">
+                <div class="section-title" data-locale-res="STORE_TOPAPPS">Top apps</div>
+                <div id="item-list" class="grid"></div>
+            </div>
+        </div>
+
+        <div class="side">
+            <div class="side-inner" id="side-panel">
+                <div class="panel-head">
+                    <span class="panel-title" data-locale-res="STORE_DETAILS">Details</span>
+                    <button type="button" class="panel-close" id="panelClose">X</button>
+                </div>
+                <div class="panel-empty" id="panelEmpty">Select an app to see details.</div>
+                <div id="panelBody" style="display:none;">
+                    <div class="detail-art"><img class="detail-logo" id="detailLogo" src="" alt="Logo"></div>
+                    <div class="detail-name" id="detailName"></div>
+                    <div class="detail-pub" id="detailPublisher"></div>
+                    <div class="detail-desc" id="detailDesc"></div>
+                    <div class="detail-hash" id="detailHash"></div>
+                    <button type="button" class="install-btn" id="installBtn">Download</button>
+                    <a class="more-link" id="moreLink" href="#" data-locale-res="STORE_MOREDETAILS">More details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+(function (w) {
+    var TILE_COLORS = ['#2a5a8a', '#2f6f4f', '#8a3a2a', '#8a6a2a', '#5a3a8a', '#2a7a7a', '#7a2a3a', '#4a5a6a'];
+
+    function byId(id) { return document.getElementById(id); }
+
+    function addEvent(el, name, fn) {
+        if (!el) return;
+        if (el.addEventListener) {
+            el.addEventListener(name, fn, false);
+        } else if (el.attachEvent) {
+            el.attachEvent('on' + name, function () { fn.call(el, w.event); });
+        } else {
+            el['on' + name] = fn;
+        }
+    }
+
+    function setText(el, text) {
+        if (el) el.innerText = (text === null || typeof text === 'undefined') ? '' : text;
+    }
+
+    function tileColor(dir) {
+        var h = 0, s = String(dir || '');
+        for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 1000000007;
+        return TILE_COLORS[Math.abs(h) % TILE_COLORS.length];
+    }
+
+    function detailUrl(dir) {
+        return 'detail_ai.html?familyname=' + encodeURIComponent(dir);
+    }
+
+    function showDetail(item) {
+        var newest = store.getNewestVersionItem(item);
+        var supported = store.getSupportedNewestVersionItem(item);
+        var target = null;
+
+        if (supported && newest && supported.version === newest.version) target = newest;
+        else if (supported) target = supported;
+        else target = newest;
+
+        byId('panelEmpty').style.display = 'none';
+        byId('panelBody').style.display = '';
+
+        byId('detailLogo').src = store.getItemLogo(item);
+        setText(byId('detailName'), store.getItemDisplayName(item));
+        setText(byId('detailPublisher'), store.getItemPublisher(item));
+        setText(byId('detailDesc'), store.getItemDescription(item));
+        setText(byId('detailHash'), target ? (target.normalHash || '--') : '--');
+
+        var btn = byId('installBtn');
+        setText(btn, target ? (locale.getStringResource('STORE_DOWNLOADNEWEST') || 'Download') : 'No version available');
+        btn.disabled = !target;
+        btn.className = target ? 'install-btn' : 'install-btn disabled';
+        btn.onclick = target ? function () {
+            w.location.href = item.directory + '/' + target.directory + '/' + target.pkgFile;
+            return false;
+        } : null;
+
+        byId('moreLink').href = detailUrl(item.directory);
+    }
+
+    function clearDetail() {
+        byId('panelBody').style.display = 'none';
+        byId('panelEmpty').style.display = '';
+    }
+
+    function makeTile(item) {
+        var node = document.createElement('div');
+        node.className = 'tile';
+
+        var art = document.createElement('div');
+        art.className = 'tile-art';
+        art.style.backgroundColor = tileColor(item.directory);
+
+        var img = document.createElement('img');
+        img.className = 'tile-logo';
+        img.alt = '';
+        img.src = store.getItemLogo(item);
+        art.appendChild(img);
+
+        var name = document.createElement('div');
+        name.className = 'tile-name';
+        setText(name, store.getItemDisplayName(item));
+
+        var pub = document.createElement('div');
+        pub.className = 'tile-pub';
+        setText(pub, store.getItemPublisher(item));
+
+        var ver = document.createElement('div');
+        ver.className = 'tile-ver';
+        var vi = store.getSupportedNewestVersionItem(item);
+        setText(ver, vi ? 'v' + vi.version : '--');
+
+        node.appendChild(art);
+        node.appendChild(name);
+        node.appendChild(pub);
+        node.appendChild(ver);
+
+        addEvent(node, 'click', function () { showDetail(item); });
+        return node;
+    }
+
+    function showEmpty(text) {
+        byId('item-list').innerHTML = '<div class="empty-state">' + text + '</div>';
+    }
+
+    function load() {
+        store.getAllItems(function (data) {
+            var list = (data && data.list) ? data.list : [];
+            var box = byId('item-list');
+            box.innerHTML = '';
+
+            if (list.length === 0) {
+                showEmpty(locale.getStringResource('STORE_NOITEMS'));
+                return;
+            }
+
+            list.sort(function (a, b) {
+                var na = store.getItemDisplayName(a) || '';
+                var nb = store.getItemDisplayName(b) || '';
+                return na.localeCompare(nb);
+            });
+
+            for (var i = 0; i < list.length; i++) box.appendChild(makeTile(list[i]));
+        }, function () {
+            showEmpty(locale.getStringResource('STORE_GETFAILED'));
+        });
+    }
+
+    function ready() {
+        if (w._ie7StoreLoaded) return;
+        w._ie7StoreLoaded = true;
+        load();
+        locale.processAllResources();
+    }
+
+    addEvent(byId('panelClose'), 'click', function () { clearDetail(); });
+    addEvent(w, 'load', ready);
+    if (document.readyState === 'complete') ready();
+})(window);
+</script>
+</body>
+</html>
