@@ -3,57 +3,57 @@
         STORE_NAME: {
             root: "Sidebar Gadget Web Store",
             "en-US": "Sidebar Gadget Web Store",
-            "zh-CN": "小工具商店",
+            "zh-CN": "小工具商店"
         },
         STORE_DESC: {
             root: "Description",
             "en-US": "Description",
-            "zh-CN": "描述",
+            "zh-CN": "描述"
         },
         STORE_DOWNLOAD: {
             root: "Download",
             "en-US": "Download",
-            "zh-CN": "下载",
+            "zh-CN": "下载"
         },
         STORE_HASH: {
             root: "Hash (SHA-256): ",
             "en-US": "Hash (SHA-256): ",
-            "zh-CN": "哈希值（SHA-256）：",
+            "zh-CN": "哈希值（SHA-256）："
         },
         STORE_DOWNLOADNEWEST: {
             root: "Download Newest Version",
             "en-US": "Download Newest Version",
-            "zh-CN": "下载最新版本",
+            "zh-CN": "下载最新版本"
         },
         STORE_DOWNLOADSN: {
             root: "Download the latest version compatible with the current system",
             "en-US": "Download the latest version compatible with the current system",
-            "zh-CN": "下载支持当前系统的最新版本",
+            "zh-CN": "下载支持当前系统的最新版本"
         },
         STORE_VERSIONLIST: {
             root: "Version List",
             "en-US": "Version List",
-            "zh-CN": "版本列表",
+            "zh-CN": "版本列表"
         },
         STORE_VERITEM_VERSION: {
             root: "Version",
             "en-US": "Version",
-            "zh-CN": "版本",
+            "zh-CN": "版本"
         },
         STORE_VERITEM_RELDATE: {
             root: "Release Date",
             "en-US": "Release Date",
-            "zh-CN": "发布日期",
+            "zh-CN": "发布日期"
         },
         STORE_VERITEM_SIZE: {
             root: "Size",
             "en-US": "Size",
-            "zh-CN": "大小",
+            "zh-CN": "大小"
         },
         STORE_VERITEM_OS: {
             root: "OS Min Version",
             "en-US": "OS Min Version",
-            "zh-CN": "支持的最小操作系统",
+            "zh-CN": "支持的最小操作系统"
         },
         STORE_VERITEM_CPU: {
             root: "Supported CPU Architecture",
@@ -63,33 +63,33 @@
         STORE_VERITEM_HASH: {
             root: "Hash (SHA-256)",
             "en-US": "Hash (SHA-256)",
-            "zh-CN": "哈希值（SHA-256）",
+            "zh-CN": "哈希值（SHA-256）"
         },
         STORE_VERITEM_DOWNLOAD: {
             root: "Download",
             "en-US": "Download",
-            "zh-CN": "下载",
+            "zh-CN": "下载"
         },
         STORE_GADGETPAGETITLE: {
             root: "{0} - Sidebar Gadget Web Store",
             "en-US": "{0} - Sidebar Gadget Web Store",
-            "zh-CN": "{0} - 小工具商店",
+            "zh-CN": "{0} - 小工具商店"
         },
         STORE_HOMEPAGE: {
             root: "Home Page",
             "en-US": "Home Page",
-            "zh-CN": "主页",
+            "zh-CN": "主页"
         },
         STORE_NOITEMS: {
             root: "No items found",
             "en-US": "No items found",
-            "zh-CN": "没有找到任何内容",
+            "zh-CN": "没有找到任何内容"
         },
         STORE_GETFAILED: {
             root: "Loading failed, please try again later.",
             "en-US": "Loading failed, please try again later.",
-            "zh-CN": "加载数据失败，请稍候重试。",
-        },
+            "zh-CN": "加载数据失败，请稍候重试。"
+        }
     };
 
     function getBrowserLocale() {
@@ -248,7 +248,7 @@
         var defaultOptions = {
             year: 'numeric',
             month: 'long',
-            day: 'numeric',
+            day: 'numeric'
         };
 
         var finalOptions = {};
@@ -266,7 +266,16 @@
     }
 
     function processAllResources() {
-        var elements = document.querySelectorAll('[data-locale-res]');
+        var elements;
+        if (document.querySelectorAll) {
+            elements = document.querySelectorAll('[data-locale-res]');
+        } else {
+            elements = [];
+            var all = document.getElementsByTagName('*');
+            for (var j = 0; j < all.length; j++) {
+                if (all[j].getAttribute && all[j].getAttribute('data-locale-res')) elements.push(all[j]);
+            }
+        }
         for (var i = 0; i < elements.length; i++) {
             var el = elements[i];
             var resName = el.getAttribute('data-locale-res');
@@ -282,7 +291,7 @@
         format: stringFormat,
         getFriendlySystemName: getFriendlySystemName,
         formatLocalDate: formatLocalDate,
-        processAllResources: processAllResources,
+        processAllResources: processAllResources
     };
 
 })(this);

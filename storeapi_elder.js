@@ -298,6 +298,6 @@
         getSupportedNewestVersionItem: getSupportedNewestVersionItem,
         getAllPages: getAllPages,
         getPageList: getPageList,
-        getItem: fetchItem,
+        getItem: fetchItem
     };
 })(this);

@@ -1,371 +1,290 @@
-<!DOCTYPE html>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
-
 <head>
     <title data-locale-res="STORE_NAME">Sidebar Gadget Web Store</title>
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <base href="/sidebar-web-store/">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styleai.css">
+    <script src="compat.js"></script>
     <script src="storeapi.js"></script>
     <script src="locale.js"></script>
-    <style>
-        /* ===== 全局重置 ===== */
-        
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        
+    <style type="text/css">
+        html, body { margin: 0; padding: 0; }
         body {
-            background: #f0f2f5;
-            color: #1a1a2e;
-            margin: 0;
-            padding: 0;
-            -webkit-font-smoothing: antialiased;
-        }
-        /* ===== 深色标题栏 (Metro) ===== */
-        
-        .store-header {
-            background: #000000;
-            /* 纯黑，Metro 经典 */
-            padding: 0 40px;
-            border-bottom: 4px solid #0078d7;
-            /* 强调色粗边框 */
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .store-header-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 60px;
-            padding: 0 8px;
-        }
-        
-        .store-header-title {
-            font-size: 20px;
-            font-weight: 300;
-            letter-spacing: 1px;
-            color: #ffffff;
-            margin: 0;
-            text-transform: uppercase;
-        }
-        
-        .store-header-nav a {
-            color: rgba(255, 255, 255, 0.70);
-            text-decoration: none;
+            background: #f2f2f2;
+            color: #000000;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
             font-size: 13px;
-            font-weight: 400;
-            padding: 6px 14px;
-            transition: background 0.15s, color 0.15s;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
+            letter-spacing: 0.02em;
         }
-        
-        .store-header-nav a:hover {
-            background: rgba(255, 255, 255, 0.10);
-            color: #ffffff;
+        a { color: #008a00; text-decoration: none; }
+        a:hover { color: #006400; }
+
+        /* Windows Store 页头：浅色、大字重、无黑条 */
+        .store-header {
+            padding: 26px 40px 0 40px;
+            background: #f2f2f2;
         }
-        
-        .store-header-nav a.active {
-            color: #ffffff;
-            background: rgba(0, 120, 215, 0.40);
-        }
-        /* ===== 主容器 ===== */
-        
-        .store-list {
+        .store-header-inner {
+            width: 96%;
             max-width: 1400px;
             margin: 0 auto;
-            padding: 28px 40px 60px;
+            border-bottom: 1px solid #d6d6d6;
+            padding-bottom: 10px;
+            zoom: 1;
         }
-        /* ===== 网格卡片 (Metro 平铺) ===== */
-        
-        .store-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 4px;
+        .store-title {
+            float: left;
+            margin: 0;
+            font-size: 34px;
+            font-weight: 200;
+            line-height: 40px;
+            color: #000000;
+            letter-spacing: -0.02em;
         }
-        
-        .store-item-card {
-            background: #ffffff;
-            border: 2px solid #d1d5db;
-            /* 硬边框，无阴影 */
-            padding: 16px 14px 14px;
-            cursor: pointer;
-            transition: border-color 0.15s ease, background 0.15s ease;
-            display: flex;
-            flex-direction: column;
-            min-height: 130px;
-            border-radius: 0;
-            /* 直角 */
-            box-shadow: none;
-            /* 无阴影 */
-        }
-        
-        .store-item-card:hover {
-            border-color: #0078d7;
-            background: #f8f9fc;
-        }
-        
-        .store-item-card .card-row {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            gap: 12px;
-            overflow: hidden;
-        }
-        
-        .store-item-card .card-logo {
-            width: 48px;
-            height: 48px;
-            background: #f0f2f5;
-            object-fit: contain;
-            border: 1px solid #d1d5db;
-            flex-shrink: 0;
-            border-radius: 0;
-        }
-        
-        .store-item-card .card-info {
-            flex: 1;
-            min-width: 0;
-        }
-        
-        .store-item-card .card-name {
-            font-size: 15px;
-            font-weight: 600;
-            color: #1a1a2e;
-            margin: 0 0 2px 0;
-            line-height: 1.3;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
-        .store-item-card .card-publisher {
-            font-size: 12px;
-            color: #6b7280;
-            display: block;
-            line-height: 1.4;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
-        .store-item-card .card-version {
-            font-size: 11px;
-            color: #0078d7;
-            background: transparent;
-            padding: 2px 0;
-            margin-top: 8px;
+        .store-nav { float: right; line-height: 40px; }
+        .store-nav a {
             display: inline-block;
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            border-top: 1px solid #e6e9ef;
-            padding-top: 6px;
-            width: 100%;
-            text-transform: uppercase;
+            *display: inline;
+            zoom: 1;
+            font-size: 13px;
+            color: #008a00;
+            padding: 4px 10px;
         }
-        
-        .store-item-card .card-arrow {
-            color: #b0b8c4;
+        .store-nav a:hover { background: #e6e6e6; }
+
+        .store-content {
+            width: 96%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 18px 0 60px;
+        }
+        .section-title {
             font-size: 20px;
-            margin-left: auto;
-            flex-shrink: 0;
-            opacity: 0.5;
-            transition: opacity 0.15s, color 0.15s;
-            line-height: 1;
-        }
-        
-        .store-item-card:hover .card-arrow {
-            opacity: 1;
-            color: #0078d7;
-        }
-        /* ===== 空状态 ===== */
-        
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: #6b7280;
-            font-size: 15px;
-            grid-column: 1 / -1;
-            border: 2px dashed #d1d5db;
-            background: #fafbfc;
-        }
-        
-        .empty-state .icon-symbol {
-            font-size: 38px;
-            margin-bottom: 10px;
-            opacity: 0.35;
-            display: block;
             font-weight: 300;
+            margin: 6px 0 14px 0;
+            color: #000000;
         }
-        /* ===== 响应式 ===== */
-        
-        @media (max-width: 768px) {
-            .store-header {
-                padding: 0 16px;
-            }
-            .store-header-container {
-                height: 52px;
-            }
-            .store-header-title {
-                font-size: 16px;
-            }
-            .store-list {
-                padding: 16px 16px 40px;
-            }
-            .store-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-                gap: 14px;
-            }
+
+        /* Store 平铺卡片：彩色方块 + 下方文字 */
+        .store-grid {
+            overflow: hidden;
+            margin-right: -16px;
+            zoom: 1;
         }
-        
-        @media (max-width: 480px) {
-            .store-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-            }
-            .store-item-card {
-                padding: 12px 10px;
-                min-height: 110px;
-            }
-            .store-item-card .card-logo {
-                width: 38px;
-                height: 38px;
-            }
-            .store-item-card .card-name {
-                font-size: 13px;
-            }
-            .store-item-card .card-publisher {
-                font-size: 11px;
-            }
+        .store-tile {
+            float: left;
+            width: 160px;
+            margin: 0 16px 26px 0;
+            cursor: pointer;
+        }
+        .tile-art {
+            width: 160px;
+            height: 160px;
+            background: #0078d7;
+            border: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+        .tile-logo {
+            display: block;
+            width: 72px;
+            height: 72px;
+            margin: 44px auto 0 auto;
+            border: 0;
+        }
+        .store-tile:hover .tile-art {
+            filter: alpha(opacity=85);
+            opacity: 0.85;
+        }
+        .tile-name {
+            margin-top: 8px;
+            font-size: 14px;
+            line-height: 1.3;
+            color: #000000;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .tile-publisher {
+            font-size: 12px;
+            line-height: 1.4;
+            color: #6b6b6b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .tile-version {
+            font-size: 11px;
+            color: #008a00;
+            margin-top: 2px;
+        }
+        .empty-state {
+            border: 1px solid #d6d6d6;
+            background: #fafafa;
+            padding: 60px 20px;
+            text-align: center;
+            color: #6b6b6b;
+            font-size: 15px;
+        }
+        .empty-state .icon {
+            display: block;
+            font-size: 38px;
+            color: #b0b0b0;
+            margin-bottom: 8px;
         }
     </style>
 </head>
-
 <body>
 
-    <header class="store-header">
-        <div class="store-header-container">
-            <h1 class="store-header-title" data-locale-res="STORE_NAME">Sidebar Gadget Web Store</h1>
-            <nav class="store-header-nav">
-                <a href="index_ai.html" class="active" data-locale-res="STORE_HOMEPAGE">主页</a>
-            </nav>
-        </div>
-    </header>
-
-    <div class="store-list" style="height: calc(100% - 60px); overflow: auto;">
-        <div id="item-list" class="store-grid">
-            <!-- 由 JavaScript 动态渲染 -->
+<div class="store-header">
+    <div class="store-header-inner">
+        <h1 class="store-title" data-locale-res="STORE_NAME">Sidebar Gadget Web Store</h1>
+        <div class="store-nav">
+            <a href="index_ai.html" data-locale-res="STORE_HOMEPAGE">Home Page</a>
         </div>
     </div>
+</div>
 
-    <!-- 卡片模板 -->
-    <div id="itemtemplate" style="display: none;">
-        <div class="store-item-card">
-            <div class="card-row">
-                <img class="card-logo" src="" alt="Logo">
-                <div class="card-info">
-                    <div class="card-name"></div>
-                    <span class="card-publisher"></span>
-                </div>
-                <span class="card-arrow">›</span>
-            </div>
-            <span class="card-version"></span>
+<div class="store-content">
+    <div class="section-title">Top apps</div>
+    <div id="item-list" class="store-grid"></div>
+</div>
+
+<div id="itemtemplate" style="display:none;">
+    <div class="store-tile">
+        <div class="tile-art">
+            <img class="tile-logo" src="" alt="Logo">
         </div>
+        <div class="tile-name"></div>
+        <div class="tile-publisher"></div>
+        <div class="tile-version"></div>
     </div>
+</div>
 
-    <script>
-        (function(global) {
-            function getTemplate() {
-                return document.getElementById("itemtemplate").cloneNode(true);
+<script type="text/javascript">
+(function (w) {
+    var TILE_COLORS = [
+        '#0078d7', '#008a00', '#e51400', '#f0a30a',
+        '#6a00ff', '#00aba9', '#a20025', '#647687'
+    ];
+
+    function byId(id) { return document.getElementById(id); }
+
+    function byClass(root, cls) {
+        var out = [], all = root.getElementsByTagName('*');
+        var re = new RegExp('(^|\\s)' + cls + '(\\s|$)');
+        for (var i = 0; i < all.length; i++) {
+            if (re.test(all[i].className)) out.push(all[i]);
+        }
+        return out;
+    }
+
+    function addEvent(el, name, fn) {
+        if (!el) return;
+        if (el.addEventListener) {
+            el.addEventListener(name, fn, false);
+        } else if (el.attachEvent) {
+            el.attachEvent('on' + name, function () { fn.call(el, w.event); });
+        } else {
+            el['on' + name] = fn;
+        }
+    }
+
+    function setText(el, text) {
+        if (el) el.innerText = (text === null || typeof text === 'undefined') ? '' : text;
+    }
+
+    function goDetail(dir) {
+        var url = 'detail_ai.html?familyname=' + encodeURIComponent(dir);
+        try {
+            if (w.navigation && w.navigation.navigate) {
+                w.navigation.navigate(url);
+                return;
+            }
+        } catch (e) { }
+        w.location.href = url;
+    }
+
+    function makeTile(item, index) {
+        var node = document.createElement('div');
+        node.className = 'store-tile';
+
+        var art = document.createElement('div');
+        art.className = 'tile-art';
+        var logo = document.createElement('img');
+        logo.className = 'tile-logo';
+        logo.alt = '';
+        art.appendChild(logo);
+
+        var name = document.createElement('div');
+        name.className = 'tile-name';
+        var publisher = document.createElement('div');
+        publisher.className = 'tile-publisher';
+        var version = document.createElement('div');
+        version.className = 'tile-version';
+
+        node.appendChild(art);
+        node.appendChild(name);
+        node.appendChild(publisher);
+        node.appendChild(version);
+
+        var displayName = store.getItemDisplayName(item);
+
+        art.style.backgroundColor = TILE_COLORS[index % TILE_COLORS.length];
+        logo.src = store.getItemLogo(item);
+        logo.alt = displayName;
+        setText(name, displayName);
+        setText(publisher, store.getItemPublisher(item));
+
+        var ver = store.getSupportedNewestVersionItem(item);
+        setText(version, ver ? 'v' + ver.version : '--');
+
+        addEvent(node, 'click', function () { goDetail(item.directory); });
+        return node;
+    }
+
+    function showEmpty(text, symbol) {
+        byId('item-list').innerHTML =
+            '<div class="empty-state"><span class="icon">' + symbol + '</span>' + text + '</div>';
+    }
+
+    function render() {
+        var container = byId('item-list');
+        container.innerHTML = '';
+
+        store.getAllItems(function (data) {
+            var list = (data && data.list) ? data.list : [];
+            if (list.length === 0) {
+                showEmpty(locale.getStringResource('STORE_NOITEMS'), '&mdash;');
+                return;
             }
 
-            function itemToNode(item) {
-                var node = getTemplate();
-                node.style.display = "";
-                var logo = node.querySelector(".card-logo");
-                var name = node.querySelector(".card-name");
-                var publisher = node.querySelector(".card-publisher");
-                var version = node.querySelector(".card-version");
-                var arrow = node.querySelector(".card-arrow");
+            list.sort(function (a, b) {
+                var na = store.getItemDisplayName(a) || '';
+                var nb = store.getItemDisplayName(b) || '';
+                return na.localeCompare(nb);
+            });
 
-                logo.src = store.getItemLogo(item);
-                logo.alt = store.getItemDisplayName(item);
-                name.textContent = store.getItemDisplayName(item);
-                publisher.textContent = store.getItemPublisher(item);
-
-                var verItem = store.getSupportedNewestVersionItem(item);
-                version.textContent = verItem ? "v" + verItem.version : "--";
-
-                node.addEventListener("click", function() {
-                    try {
-                        global.window.navigation.navigate("detail_ai.html?familyname=" + item.directory);
-                    } catch (e) {
-                        global.location.href = "detail_ai.html?familyname=" + item.directory;
-                    }
-                });
-                node.setAttribute("role", "button");
-                node.setAttribute("tabindex", "0");
-                node.addEventListener("keydown", function(e) {
-                    if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        try {
-                            global.window.navigation.navigate("detail_ai.html?familyname=" + item.directory);
-                        } catch (e) {
-                            global.location.href = "detail_ai.html?familyname=" + item.directory;
-                        }
-                    }
-                });
-                return node;
+            for (var i = 0; i < list.length; i++) {
+                container.appendChild(makeTile(list[i], i));
             }
+        }, function () {
+            showEmpty(locale.getStringResource('STORE_GETFAILED'), '!');
+        });
+    }
 
-            function refreshItems() {
-                var container = document.getElementById("item-list");
-                container.innerHTML = "";
-                store.getAllItems(function(items) {
-                    if (!items || !items.list || items.list.length === 0) {
-                        container.innerHTML =
-                            '<div class="empty-state"><span class="icon-symbol">—</span><p>' + locale.getStringResource("STORE_NOITEMS") + '</p></div>';
-                        return;
-                    }
-                    var sorted = items.list.slice().sort(function(a, b) {
-                        var nameA = store.getItemDisplayName(a) || '';
-                        var nameB = store.getItemDisplayName(b) || '';
-                        // 使用简单比较，IE11 的 localeCompare 第二个参数可能不支持，直接传 undefined
-                        return nameA.localeCompare(nameB, undefined);
-                    });
-                    // 使用传统 for 循环替代 forEach
-                    for (var i = 0; i < sorted.length; i++) {
-                        container.appendChild(itemToNode(sorted[i]));
-                    }
-                }, function() {
-                    container.innerHTML =
-                        '<div class="empty-state"><span class="icon-symbol">!</span><p>' + locale.getStringResource("STORE_GETFAILED") + '</p></div>';
-                });
-            }
+    function ready() {
+        if (w._storePageLoaded) return;
+        w._storePageLoaded = true;
+        render();
+        locale.processAllResources();
+    }
 
-            global.window.onload = function() {
-                refreshItems();
-                locale.processAllResources();
-            };
-            if (document.readyState === 'complete' || document.readyState === 'interactive') {
-                if (!global._storePageLoaded) {
-                    global._storePageLoaded = true;
-                    refreshItems();
-                    locale.processAllResources();
-                }
-            }
-        })(this);
-    </script>
+    addEvent(w, 'load', ready);
+    if (document.readyState === 'complete') ready();
+})(window);
+</script>
 </body>
-
 </html>
